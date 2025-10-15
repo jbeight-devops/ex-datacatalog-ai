@@ -1,0 +1,21 @@
+table_name,column_name,column_description,data_type,key_type,remarks
+product,product_id,제품 고유 식별자,INT,PK,제품 기본 정보
+product,product_name,제품명,VARCHAR(255),,제품 기본 정보
+product,category_id,카테고리 ID,INT,FK,제품 분류 정보
+product,price,판매가,"DECIMAL(10,2)",,제품 가격 정보
+product,launch_date,출시일,DATE,,제품 출시일 정보
+sales,sales_id,매출 고유 식별자,INT,PK,매출 기본 정보
+sales,product_id,제품 ID,INT,FK,제품 테이블 참조
+sales,sales_date,매출일,DATE,,매출 발생 일자
+sales,sales_qty,판매 수량,INT,,판매 수량 정보
+sales,sales_amount,매출 금액,"DECIMAL(12,2)",,판매 금액
+customer,customer_id,고객 고유 식별자,INT,PK,고객 기본 정보
+customer,customer_name,고객명,VARCHAR(255),,고객 이름
+customer,gender,성별,CHAR(1),,M/F 구분
+customer,birth_date,생년월일,DATE,,고객 나이 계산용
+customer,region,지역,VARCHAR(100),,고객 거주 지역
+region,region_id,지역 ID,INT,PK,지역 기본 정보
+region,region_name,지역명,VARCHAR(255),,지역 이름
+region,country,국가명,VARCHAR(255),,국가 정보
+category,category_id,카테고리 ID,INT,PK,카테고리 기본 정보
+category,category_name,카테고리명,VARCHAR(255),,제품 분류 이름

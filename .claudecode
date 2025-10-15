@@ -1,0 +1,12 @@
+# Project Rule
+
+## Python 환경 설정
+- 항상 가상환경(venv) 사용
+- 새로운 패키지 설치 시 requirements.txt 업데이트
+- Python 명령어 실행 전 가상환경 활성화 확인
+
+
+## 작업 진행 관리
+- 완료된 작업은 ./docs/progress.md 파일에 기록
+- 다음에 할 작업은 ./docs/TODO.md 파일에 기록
+- 각 작업 완료 시 ./docs/progress.md를 업데이트하고 ./docs/TODO.md에서 해당 항목 제거
