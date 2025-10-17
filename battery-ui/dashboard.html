@@ -1,0 +1,381 @@
+import React, { useState } from 'react';
+import { Battery, AlertTriangle, TrendingDown, MapPin, Clock, Filter } from 'lucide-react';
+
+export default function AdminBatteryDashboard() {
+  const [selectedFilter, setSelectedFilter] = useState('all'); // 'all', 'critical', 'warning', 'normal'
+  
+  const [dashboardData] = useState({
+    totalVehicles: 156,
+    criticalCount: 8,
+    warningCount: 23,
+    normalCount: 125,
+          machines: [
+      {
+        id: 'TK-001',
+        owner: '김철수',
+        phone: '010-1234-5678',
+        location: '경기도 이천시',
+        voltage: 10.8,
+        status: 'critical',
+        daysToEmpty: 0,
+        lastUpdate: '10분 전',
+        model: 'DY-2500',
+        notified: false
+      },
+      {
+        id: 'TK-002',
+        owner: '이영희',
+        phone: '010-2345-6789',
+        location: '충남 천안시',
+        voltage: 10.9,
+        status: 'critical',
+        daysToEmpty: 0,
+        lastUpdate: '15분 전',
+        model: 'DY-2500',
+        notified: true
+      },
+      {
+        id: 'TK-003',
+        owner: '박민수',
+        phone: '010-3456-7890',
+        location: '경북 상주시',
+        voltage: 11.0,
+        status: 'critical',
+        daysToEmpty: 1,
+        lastUpdate: '23분 전',
+        model: 'DY-3000',
+        notified: false
+      },
+      {
+        id: 'TK-004',
+        owner: '정순자',
+        phone: '010-4567-8901',
+        location: '전북 김제시',
+        voltage: 11.1,
+        status: 'critical',
+        daysToEmpty: 1,
+        lastUpdate: '1시간 전',
+        model: 'DY-2500',
+        notified: true
+      },
+      {
+        id: 'TK-005',
+        owner: '최동훈',
+        phone: '010-5678-9012',
+        location: '강원 홍천군',
+        voltage: 11.2,
+        status: 'warning',
+        daysToEmpty: 2,
+        lastUpdate: '30분 전',
+        model: 'DY-3000',
+        notified: false
+      },
+      {
+        id: 'TK-006',
+        owner: '한미경',
+        phone: '010-6789-0123',
+        location: '경남 진주시',
+        voltage: 11.3,
+        status: 'warning',
+        daysToEmpty: 2,
+        lastUpdate: '45분 전',
+        model: 'DY-2500',
+        notified: true
+      },
+      {
+        id: 'TK-007',
+        owner: '강대식',
+        phone: '010-7890-1234',
+        location: '전남 나주시',
+        voltage: 11.5,
+        status: 'warning',
+        daysToEmpty: 3,
+        lastUpdate: '2시간 전',
+        model: 'DY-3000',
+        notified: false
+      },
+      {
+        id: 'TK-008',
+        owner: '윤서준',
+        phone: '010-8901-2345',
+        location: '충북 청주시',
+        voltage: 11.6,
+        status: 'warning',
+        daysToEmpty: 3,
+        lastUpdate: '1시간 전',
+        model: 'DY-2500',
+        notified: true
+      },
+      {
+        id: 'TK-009',
+        owner: '임하늘',
+        phone: '010-9012-3456',
+        location: '경기도 안성시',
+        voltage: 12.1,
+        status: 'normal',
+        daysToEmpty: 7,
+        lastUpdate: '3시간 전',
+        model: 'DY-3000',
+        notified: false
+      },
+      {
+        id: 'TK-010',
+        owner: '조은비',
+        phone: '010-0123-4567',
+        location: '경북 구미시',
+        voltage: 12.3,
+        status: 'normal',
+        daysToEmpty: 10,
+        lastUpdate: '4시간 전',
+        model: 'DY-2500',
+        notified: false
+      }
+    ]
+  });
+
+  const getStatusBadge = (status) => {
+    const configs = {
+      critical: {
+        bg: 'bg-red-100',
+        text: 'text-red-700',
+        border: 'border-red-300',
+        label: '위험'
+      },
+      warning: {
+        bg: 'bg-yellow-100',
+        text: 'text-yellow-700',
+        border: 'border-yellow-300',
+        label: '주의'
+      },
+      normal: {
+        bg: 'bg-green-100',
+        text: 'text-green-700',
+        border: 'border-green-300',
+        label: '정상'
+      }
+    };
+    
+    const config = configs[status];
+    return (
+      <span className={`${config.bg} ${config.text} ${config.border} border-2 px-4 py-1 rounded-full text-base font-bold`}>
+        {config.label}
+      </span>
+    );
+  };
+
+  const filteredMachines = dashboardData.machines.filter(machine => {
+    if (selectedFilter === 'all') return true;
+    return machine.status === selectedFilter;
+  });
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* 헤더 */}
+        <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 text-4xl">🚜</div>
+              <div>
+                <h1 className="text-3xl font-bold text-gray-800">고장 예측 모니터링 Dashboard</h1>
+                <p className="text-lg text-gray-500 mt-1">실시간 모니터링 및 관리</p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-sm text-gray-500">관리 중인 경운기</p>
+              <p className="text-4xl font-bold text-gray-800">{dashboardData.totalVehicles}대</p>
+            </div>
+          </div>
+        </div>
+
+        {/* 통계 카드 */}
+        <div className="grid grid-cols-3 gap-6 mb-6">
+          {/* 위험 */}
+          <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl shadow-lg p-6 border-4 border-red-300">
+            <div className="flex items-center justify-between mb-2">
+              <AlertTriangle className="w-10 h-10 text-red-600" />
+              <span className="text-5xl font-bold text-red-600">{dashboardData.criticalCount}</span>
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">긴급 조치 필요</h3>
+            <p className="text-sm text-gray-600 mt-1">즉시 충전 또는 교체</p>
+          </div>
+
+          {/* 주의 */}
+          <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl shadow-lg p-6 border-4 border-yellow-300">
+            <div className="flex items-center justify-between mb-2">
+              <TrendingDown className="w-10 h-10 text-yellow-600" />
+              <span className="text-5xl font-bold text-yellow-600">{dashboardData.warningCount}</span>
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">주의 관찰 필요</h3>
+            <p className="text-sm text-gray-600 mt-1">조만간 충전 필요</p>
+          </div>
+
+          {/* 정상 */}
+          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl shadow-lg p-6 border-4 border-green-300">
+            <div className="flex items-center justify-between mb-2">
+              <Battery className="w-10 h-10 text-green-600" />
+              <span className="text-5xl font-bold text-green-600">{dashboardData.normalCount}</span>
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">정상 상태</h3>
+            <p className="text-sm text-gray-600 mt-1">양호한 배터리 상태</p>
+          </div>
+        </div>
+
+        {/* 필터 버튼 */}
+        <div className="bg-white rounded-xl shadow-lg p-4 mb-6">
+          <div className="flex items-center gap-4">
+            <Filter className="w-6 h-6 text-gray-600" />
+            <div className="flex gap-3">
+              <button
+                onClick={() => setSelectedFilter('all')}
+                className={`px-6 py-2 rounded-lg font-bold text-lg transition-all ${
+                  selectedFilter === 'all'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                전체 ({dashboardData.totalVehicles})
+              </button>
+              <button
+                onClick={() => setSelectedFilter('critical')}
+                className={`px-6 py-2 rounded-lg font-bold text-lg transition-all ${
+                  selectedFilter === 'critical'
+                    ? 'bg-red-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                위험 ({dashboardData.criticalCount})
+              </button>
+              <button
+                onClick={() => setSelectedFilter('warning')}
+                className={`px-6 py-2 rounded-lg font-bold text-lg transition-all ${
+                  selectedFilter === 'warning'
+                    ? 'bg-yellow-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                주의 ({dashboardData.warningCount})
+              </button>
+              <button
+                onClick={() => setSelectedFilter('normal')}
+                className={`px-6 py-2 rounded-lg font-bold text-lg transition-all ${
+                  selectedFilter === 'normal'
+                    ? 'bg-green-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                정상 ({dashboardData.normalCount})
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* 경운기 리스트 */}
+        <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+          <div className="bg-gray-800 text-white p-4">
+            <h2 className="text-2xl font-bold">예측 리스트</h2>
+          </div>
+          
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-100">
+                <tr>
+                  <th className="px-6 py-4 text-left text-base font-bold text-gray-700">기대번호</th>
+                  <th className="px-6 py-4 text-left text-base font-bold text-gray-700">모델</th>
+                  <th className="px-6 py-4 text-left text-base font-bold text-gray-700">지역</th>
+                  <th className="px-6 py-4 text-center text-base font-bold text-gray-700">현재전압</th>
+                  <th className="px-6 py-4 text-center text-base font-bold text-gray-700">방전예상</th>
+                  <th className="px-6 py-4 text-center text-base font-bold text-gray-700">상태</th>
+                  <th className="px-6 py-4 text-center text-base font-bold text-gray-700">최종확인</th>
+                  <th className="px-6 py-4 text-center text-base font-bold text-gray-700">고객알림</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredMachines.map((machine, index) => (
+                  <tr
+                    key={machine.id}
+                    className={`border-b border-gray-200 hover:bg-gray-50 transition-colors ${
+                      machine.status === 'critical' ? 'bg-red-50' : ''
+                    }`}
+                  >
+                    <td className="px-6 py-4">
+                      <span className="font-bold text-lg text-gray-800">{machine.id}</span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="text-base text-gray-600">{machine.model}</span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-5 h-5 text-gray-500" />
+                        <span className="text-base text-gray-600">{machine.location}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <span className={`text-2xl font-bold ${
+                        machine.status === 'critical' ? 'text-red-600' :
+                        machine.status === 'warning' ? 'text-yellow-600' :
+                        'text-green-600'
+                      }`}>
+                        {machine.voltage}V
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <span className={`text-xl font-bold ${
+                        machine.daysToEmpty === 0 ? 'text-red-600' :
+                        machine.daysToEmpty <= 2 ? 'text-orange-600' :
+                        'text-gray-600'
+                      }`}>
+                        {machine.daysToEmpty === 0 ? '즉시' : `${machine.daysToEmpty}일 내`}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      {getStatusBadge(machine.status)}
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <div className="flex items-center justify-center gap-2">
+                        <Clock className="w-5 h-5 text-gray-500" />
+                        <span className="text-base text-gray-600">{machine.lastUpdate}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      {machine.notified ? (
+                        <div className="inline-flex items-center gap-2 bg-blue-100 border-2 border-blue-400 px-4 py-2 rounded-full">
+                          <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                          <span className="text-base font-bold text-blue-700">연락완료</span>
+                        </div>
+                      ) : (
+                        <div className="inline-flex items-center gap-2 bg-gray-100 border-2 border-gray-300 px-4 py-2 rounded-full">
+                          <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
+                          <span className="text-base font-bold text-gray-600">미조치</span>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* 하단 안내 */}
+        <div className="mt-6 bg-blue-50 rounded-xl shadow-lg p-6 border-2 border-blue-200">
+          <h3 className="text-xl font-bold text-gray-800 mb-3">📋 관리 지침</h3>
+          <div className="grid grid-cols-3 gap-4 text-base">
+            <div>
+              <span className="font-bold text-red-600">위험:</span>
+              <span className="text-gray-700"> 즉시 고객 연락 및 충전 안내</span>
+            </div>
+            <div>
+              <span className="font-bold text-yellow-600">주의:</span>
+              <span className="text-gray-700"> 3일 내 충전 권장 안내</span>
+            </div>
+            <div>
+              <span className="font-bold text-green-600">정상:</span>
+              <span className="text-gray-700"> 정기 모니터링 유지</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
